@@ -94,7 +94,7 @@ jobs:
           node test/browser/capture-ui.mjs dist test-results/ui
           node test/browser/capture-ui.mjs dist test-results/ui --check
       - name: Retain visual evidence
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ui-visual-record-${{ github.sha }}-${{ github.run_attempt }}
           path: test-results/ui/
