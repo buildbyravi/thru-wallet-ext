@@ -130,12 +130,10 @@ body:has(.current-connection:not(.hidden)) .toast-host {
   .toast.leaving { transition: none; transform: none; }
 }
 
-/* ---- Balance box cue -----------------------------------------------------------
-   Replaces the standalone "Tokens" strip that used to sit under the action grid. */
+/* ---- Balance box token summary ----------------------------------------------- */
 .dash-balance-foot {
   display: flex;
   align-items: center;
-  gap: 8px;
   margin-top: 4px;
   min-width: 0;
 }
@@ -159,19 +157,6 @@ body:has(.current-connection:not(.hidden)) .toast-host {
   color: #fff;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
-}
-.dash-balance-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  margin-left: auto;
-  flex-shrink: 0;
-  font-size: 11px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.72);
-}
-.dash-balance-hero.clickable:hover .dash-balance-cta {
-  color: #ffffff;
 }
 
 /* ---- Token drawer: mutually exclusive views ---------------------------------

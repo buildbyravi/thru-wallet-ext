@@ -687,12 +687,17 @@ button.row { cursor: pointer; }
 }
 
 .accounts-screen .keyring-backup-warning {
-  gap: 4px;
+  display: inline-flex;
   flex: 0 0 auto;
+  align-items: center;
 }
 
-.accounts-screen .keyring-backup-warning svg {
-  flex: 0 0 auto;
+.accounts-screen .keyring-backup-warning-trigger {
+  color: var(--gold);
+  cursor: help;
+}
+.accounts-screen .keyring-backup-warning-trigger:hover {
+  color: var(--gold);
 }
 
 .accounts-screen .keyring-manage-btn {

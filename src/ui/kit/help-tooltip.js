@@ -13,23 +13,25 @@ import { h, disposer } from './dom.js';
 import { icon } from './icon.js';
 
 /**
- * @param {{ host: object, label: string, text: string }} options
+ * @param {{ host: object, label: string, text: string, iconName?: string, triggerClass?: string }} options
  *   host — the full-width row that becomes the popover's positioning context. It receives
  *     the `help-tooltip-host` class (position: relative) and the popover as its last
  *     child. Pass a row that spans the content width — never a narrow inline wrapper —
  *     because the card is right-aligned to the host and extends leftward from it.
  *   label — accessible name for the trigger.
  *   text — the popover copy.
+ *   iconName — optional icon override for status-specific indicators.
+ *   triggerClass — optional trigger class override for contextual styling.
  */
-export function HelpTooltip({ host, label, text }) {
+export function HelpTooltip({ host, label, text, iconName = 'help', triggerClass = 'help-circle-icon' }) {
   const d = disposer();
 
   const trigger = h('button', {
     type: 'button',
-    class: 'help-circle-icon',
+    class: triggerClass,
     'aria-label': label,
     'aria-expanded': 'false',
-  }, icon('help', 13));
+  }, icon(iconName, 13));
 
   const tip = h('span', { class: 'inline-tooltip', role: 'tooltip', hidden: true }, text);
   host.classList.add('help-tooltip-host');
