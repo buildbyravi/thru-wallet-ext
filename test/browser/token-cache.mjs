@@ -84,14 +84,13 @@ try {
     if (!process.env.MEASURE_ONLY) await assertNativeLogoHasNoRim(summary.locator('.token-row-avatar.native'));
     assert.equal(await summary.innerText(), `+${count - 3}`, 'no token names or initials in the balance header');
     const bounds = await page.locator('.dash-balance-card').evaluate((card) => {
-      const cta = card.querySelector('.dash-balance-cta').getBoundingClientRect();
       const cardRect = card.getBoundingClientRect();
       return {
-        ctaFits: cta.left >= cardRect.left && cta.right <= cardRect.right,
+        hasOpenListCue: Boolean(card.querySelector('.dash-balance-cta')),
         cardFits: cardRect.left >= 0 && cardRect.right <= document.documentElement.clientWidth,
       };
     });
-    assert.deepEqual(bounds, { ctaFits: true, cardFits: true });
+    assert.deepEqual(bounds, { hasOpenListCue: false, cardFits: true });
     await page.getByRole('button', { name: 'Open token list' }).click();
     if (!process.env.MEASURE_ONLY) await assertNativeLogoHasNoRim(asset('THRU').locator('.token-row-avatar.native'));
     await asset('LAB').click();

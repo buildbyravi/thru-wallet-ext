@@ -18,11 +18,9 @@ const MAX_SUMMARY_TOKENS = 3;
  *   native    formatted native THRU amount (default '—' until the first real value)
  *   assets    visible non-native token records, summarized using a bounded icon strip
  *   onRefresh handler for the refresh balance icon button
- *   onOpen    handler for the box itself: the whole hero is the token-drawer entry;
- *             it also renders an 'Assets ›' cue inside the box (no separate button)
- *             (Rabby's clickable balance card). When present the hero becomes a real
- *             control — role=button, tabindex=0, Enter/Space — not just a div with a
- *             mouse handler.
+ *   onOpen    handler for the box itself: the whole hero is the token-drawer entry.
+ *             When present the hero becomes a real control — role=button, tabindex=0,
+ *             Enter/Space — not just a div with a mouse handler.
  */
 export function BalanceHero({
   usd = '\u2014',
@@ -79,22 +77,13 @@ export function BalanceHero({
   }
   showAssets(assets);
 
-  // The in-box cue replaces the old standalone "Tokens" strip below the action grid. It is
-  // decoration for the box's own click target (aria-hidden): the box already has a role,
-  // a label and Enter/Space handling, so a second button here would be a duplicate control.
-  const ctaEl = onOpen
-    ? h('span', { class: 'dash-balance-cta', 'aria-hidden': 'true' }, [
-      h('span', { text: 'Assets' }),
-      icon('chevronRight', 12),
-    ])
-    : null;
-  const footRow = h('div', { class: 'dash-balance-foot' }, [summaryEl, ctaEl]);
+  // Keep the token summary visual only; the user requested no "Assets" / open-list cue.
+  const footRow = h('div', { class: 'dash-balance-foot' }, summaryEl);
 
   const elAttrs = { class: 'dash-balance-hero' };
   if (onOpen) {
     elAttrs.role = 'button';
     elAttrs.tabindex = '0';
-    elAttrs.title = 'Open token list';
     elAttrs['aria-label'] = 'Open token list';
     elAttrs.class = 'dash-balance-hero clickable';
   }

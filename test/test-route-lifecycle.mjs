@@ -3523,10 +3523,12 @@ async function createFlowBackupTest() {
   ok('the dashboard body has no standalone Tokens button and no inline ledger',
     !router.root.querySelector('.token-strip')
       && allElements(router.root).every((el) => !el.classList?.contains?.('token-ledger')));
-  ok('the balance box carries its own Assets cue',
-    Boolean(heroBox?.querySelector?.('.dash-balance-cta')));
+  ok('the balance box has no visible or hover-only Assets/open-list cue',
+    !heroBox?.querySelector?.('.dash-balance-cta')
+      && !/\bAssets\b/.test(textOf(heroBox))
+      && !heroBox?.hasAttribute?.('title'));
 
-  // Click anywhere in the box → the drawer lists the assets.
+  // The existing balance-box action still opens the drawer without an in-box cue.
   click(heroBox);
   await settle();
   const drawerCard = () => allElements(DOC.body).find((el) => el.classList?.contains?.('token-drawer'));
@@ -5993,8 +5995,29 @@ async function accountsBootstrapPaintTest() {
   ok('keyring management action has visible text and an accessible name',
     [...route.el.querySelectorAll('.keyring-manage-btn')].some((button) =>
       /^Manage\b/.test(button.getAttribute('aria-label') || '') && /Manage/.test(textOf(button))));
-  ok('the backup warning includes an inline SVG icon',
-    [...route.el.querySelectorAll('.keyring-backup-warning')].some((badge) => badge.querySelector('svg')));
+  const backupWarning = [...route.el.querySelectorAll('.keyring-backup-warning')]
+    .find((badge) => badge.querySelector('.keyring-backup-warning-trigger'));
+  const backupTrigger = backupWarning?.querySelector('.keyring-backup-warning-trigger');
+  const backupTip = backupWarning?.querySelector('.inline-tooltip');
+  ok('the backup warning is an icon-only trigger with its explanation hidden at rest',
+    backupTrigger?.getAttribute('aria-label') === 'Recovery phrase backup warning'
+      && backupTrigger.querySelector('svg')
+      && backupTip?.hasAttribute('hidden')
+      && backupTip.textContent === 'Not backed up');
+  if (backupTrigger && backupTip) {
+    backupTrigger.dispatchEvent({ type: 'mouseenter' });
+    await settle();
+    ok('hovering the warning icon reveals the backup explanation', !backupTip.hasAttribute('hidden'));
+    backupTrigger.dispatchEvent({ type: 'mouseleave' });
+    await settle();
+    backupTrigger.dispatchEvent({ type: 'focus' });
+    await settle();
+    ok('keyboard focus also reveals the backup explanation', !backupTip.hasAttribute('hidden'));
+    backupTrigger.dispatchEvent({ type: 'blur' });
+    await settle();
+  } else {
+    ok('the backup warning tooltip exists to hover', false);
+  }
   holds.resolve('account.list', backend.accounts.map((account) => ({ ...account, balance: null, balanceStale: true })));
   holds.resolve('keyring.list', backend.keyrings.map((keyring) => ({ ...keyring })));
   holds.resolve('account.getActiveRef', activeAccount().ref);

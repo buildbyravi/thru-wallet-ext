@@ -7,6 +7,7 @@
 
 import { h, disposer } from '../kit/dom.js';
 import { icon } from '../kit/icon.js';
+import { HelpTooltip } from '../kit/help-tooltip.js';
 import { AccountAvatar, AddressText } from './account-avatar.js';
 import { formatThru } from '../../shared/format.js';
 
@@ -122,11 +123,17 @@ export function KeyringGroup({ keyring, rows = [], onManage } = {}) {
     && !keyring.backedUpAt;
 
   if (needsBackup) {
-    headerChildren.push(h('span', {
-      class: 'tag-warning keyring-backup-warning',
-      title: 'You have not confirmed writing this recovery phrase down.',
-      'aria-label': 'Not backed up',
-    }, [icon('warning', 13), h('span', { text: 'Not backed up' })]));
+    const warningHost = h('span', { class: 'keyring-backup-warning' });
+    const warningTooltip = HelpTooltip({
+      host: warningHost,
+      label: 'Recovery phrase backup warning',
+      text: 'Not backed up',
+      iconName: 'warning',
+      triggerClass: 'help-circle-icon keyring-backup-warning-trigger',
+    });
+    d.add(warningTooltip.destroy);
+    warningHost.insertBefore(warningTooltip.trigger, warningTooltip.tip);
+    headerChildren.push(warningHost);
   }
 
   if (typeof onManage === 'function') {
